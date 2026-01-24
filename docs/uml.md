@@ -14,10 +14,6 @@ package model {
         - id: int
         - name: String
         + Author(id: int, name: String)
-        + getId(): int
-        + setId(id: int): void
-        + getName(): String
-        + setName(name: String): void
         + getInfo(): String
     }
 
@@ -25,10 +21,6 @@ package model {
         - id: int
         - name: String
         + Category(id: int, name: String)
-        + getId(): int
-        + setId(id: int): void
-        + getName(): String
-        + setName(name: String): void
         + getInfo(): String
     }
 
@@ -39,10 +31,6 @@ package model {
         - category: Category
         - available: boolean
         + Books(id: int, name: String, author: Author, category: Category, available: boolean)
-        + getId(): int
-        + setId(id: int): void
-        + getName(): String
-        + setName(name: String): void
         + getAuthor(): Author
         + setAuthor(author: Author): void
         + getCategory(): Category
