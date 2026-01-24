@@ -9,18 +9,19 @@ public abstract class BaseEntity {
         this.name = name;
     }
 
-    public int getId(int id) {
+    public int getId() {
         return id;
     }
     public void setId(int id) {
         this.id = id;
     }
-    public String getName(String name) {
+    public String getName() {
         return name;
     }
-    public void setName(String name ) {
+    public void setName(String name) {
         this.name = name;
     }
+
 
     public void printInfo() {
         System.out.println(getInfo());

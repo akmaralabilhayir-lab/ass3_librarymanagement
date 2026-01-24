@@ -1,7 +1,6 @@
 package model;
 import model.interfaces.Validatable;
 public class Author  extends BaseEntity implements Validatable {
-
     public Author(int id, String name) {
         super(id, name);
         validate();

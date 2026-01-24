@@ -15,13 +15,16 @@ public class Books extends BaseEntity implements Validatable{
         validate();
     }
 
+    public boolean isAvailable() {return available;}
     public Author getAuthor() {return author;}
     public Category getCategory() {return category;}
-    public boolean isAvailable() {return available;}
-    public void setAvailable(boolean available) {this.available = available;}
 
     public String getInfo() {
-        return "Book{ id: " + id + " name: " + name + " author: " + author.getName() + " category: " + category + " available: " + available + "}";
+        return "Book{ id: " + id + " name: " + name + " " + author.getInfo() +  " " + category.getInfo() + " " + " available: " + available + "}";
+    }
+
+    public String toString() {
+        return getInfo();
     }
 
     public void validate() {
@@ -30,6 +33,9 @@ public class Books extends BaseEntity implements Validatable{
         }
         if (author == null) {
             throw new RuntimeException(" Author must be not empty");
+        }
+        if (category == null) {
+            throw new RuntimeException("Category must be not empty");
         }
     }
 

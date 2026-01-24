@@ -1,19 +1,18 @@
 package model;
-
-public class Category {
-    private int id;
-    private String name;
-
+public class Category extends BaseEntity {
     public Category(int id, String name) {
-        this.id = id;
-        this.name = name;
+        super(id, name);
+        validate();
     }
 
-    public int getId() {
-        return id;
+    public String getInfo() {
+        return "Category: " + name;
     }
 
-    public String getName() {
-        return name;
+    public void validate() {
+        if (name == null || name.isEmpty()) {
+            throw new RuntimeException("Category name must not be empty");
+        }
     }
 }
+

@@ -1,13 +1,44 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import model.Author;
+import model.Books;
+import model.Category;
+import repository.AuthorRepository;
+import repository.BookRepository;
+import repository.CategoryRepository;
+import java.util.List;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        Author a1 = new Author(1, "Sh.Murtaza");
+        Author a2 = new Author(2, "I.Yessenberlin");
+
+        Category c1 = new Category(1, "Novel");
+        Category c2 = new Category(2, "Historical Trilogy");
+
+        AuthorRepository authorRepo = new AuthorRepository();
+        CategoryRepository categoryRepo = new CategoryRepository();
+        BookRepository bookRepo = new BookRepository();
+
+        authorRepo.create(a1);
+        authorRepo.create(a2);
+
+        categoryRepo.create(c1);
+        categoryRepo.create(c2);
+
+        Books book1 = new Books(1, "Ai men Aisha", a1, c1, true);
+        Books book2 = new Books(2, "Koshpendiler", a2, c2, true);
+        Books book3 = new Books(3, "Qyzyl Zhebe", a1, c2, true);
+        Books book4 = new Books(4, "Khan Kene", a2, c2, true);
+
+        bookRepo.create(book1);
+        bookRepo.create(book2);
+        bookRepo.create(book3);
+        bookRepo.create(book4);
+
+
+        List<Books> books = bookRepo.getAll();
+        System.out.println("\n--- ALL BOOKS ---");
+        for (Books b : books) {
+            System.out.println(b);
+        }
     }
 }
