@@ -1,12 +1,11 @@
 package service;
-
+import exception.ResourceNotFoundException;
 import model.Books;
 import repository.BookRepository;
 import java.util.List;
 
 public class BookService {
-    private BookRepository repo = new BookRepository();
-
+    private  BookRepository repo = new BookRepository();
     public void add(Books book) {
         book.validate();
         repo.create(book);
@@ -14,5 +13,18 @@ public class BookService {
 
     public List<Books> getAll() {
         return repo.getAll();
+    }
+
+    public Books getById(int id) {
+        Books book = repo.getById(id);
+        if (book == null) {
+            throw new ResourceNotFoundException("Book not found with id=" + id);
+        }
+        return book;
+    }
+
+    public void delete(int id) {
+        getById(id);
+        repo.delete(id);
     }
 }

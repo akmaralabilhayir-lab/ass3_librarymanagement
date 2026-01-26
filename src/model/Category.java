@@ -1,4 +1,6 @@
 package model;
+import exception.InvalidInputException;
+
 public class Category extends BaseEntity {
     public Category(int id, String name) {
         super(id, name);
@@ -6,13 +8,11 @@ public class Category extends BaseEntity {
     }
 
     public String getInfo() {
-        return "Category: " + name;
+        return "Category{id=" + id + ", name='" + name + "'}";
     }
-
     public void validate() {
-        if (name == null || name.isEmpty()) {
-            throw new RuntimeException("Category name must not be empty");
+        if (name == null || name.trim().isEmpty()) {
+            throw new InvalidInputException("Category name must not be empty");
         }
     }
 }
-

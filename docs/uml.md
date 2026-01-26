@@ -1,124 +1,169 @@
 ```plantuml
 @startuml
 
-package model {
-    class BaseEntity {
-        - id: int
-        + BaseEntity()
-        + BaseEntity(id: int)
-        + getId(): int
-        + setId(id: int): void
-    }
+skinparam classAttributeIconSize 0
 
-    class Author {
-        - id: int
-        - name: String
-        + Author(id: int, name: String)
-        + getInfo(): String
-    }
-
-    class Category {
-        - id: int
-        - name: String
-        + Category(id: int, name: String)
-        + getInfo(): String
-    }
-
-    class Books {
-        - id: int
-        - name: String
-        - author: Author
-        - category: Category
-        - available: boolean
-        + Books(id: int, name: String, author: Author, category: Category, available: boolean)
-        + getAuthor(): Author
-        + setAuthor(author: Author): void
-        + getCategory(): Category
-        + setCategory(category: Category): void
-        + isAvailable(): boolean
-        + setAvailable(available: boolean): void
-        + getInfo(): String
-    }
-
-    BaseEntity <|-- Author
-    BaseEntity <|-- Category
-    BaseEntity <|-- Books
+' =========================
+' Interfaces
+' =========================
+interface Printable {
+  +printInfo(): void
 }
 
-package interfaces {
-    interface Validatable {
-        + validate(): boolean
-    }
-
-    interface Printable {
-        + getInfo(): String
-    }
+interface Validatable {
+  +validate(): void
 }
 
-package exception {
-    class InvalidInputException
-    class DuplicateResourceException
-    class ResourceNotFoundException
-    class DatabaseOperationException
+' =========================
+' Abstract Base Class
+' =========================
+abstract class BaseEntity {
+  -id: int
+  -name: String
+  +BaseEntity(id: int, name: String)
+  +getId(): int
+  +getName(): String
+  +setId(id: int): void
+  +setName(name: String): void
+  +printInfo(): void
+  {abstract} +getInfo(): String
+  {abstract} +validate(): void
 }
 
-package utils {
-    class DatabaseConnection {
-        + getConnection(): Connection
-    }
+BaseEntity ..|> Printable
+
+' =========================
+' Models (Entities)
+' =========================
+class Author {
+  +Author(id: int, name: String)
+  +getInfo(): String
+  +validate(): void
 }
 
-package repository {
-    class AuthorRepository {
-        + create(author: Author): void
-        + getById(id: int): Author
-        + getAll(): List<Author>
-    }
-
-    class CategoryRepository {
-        + create(category: Category): void
-        + getById(id: int): Category
-        + getAll(): List<Category>
-    }
-
-    class BookRepository {
-        + create(book: Books): void
-        + getAll(): List<Books>
-    }
+class Category {
+  +Category(id: int, name: String)
+  +getInfo(): String
+  +validate(): void
 }
 
-package service {
-    class BookService {
-        - repo: BookRepository
-        + add(book: Books): void
-        + getAllBooks(): List<Books>
-    }
+class Books {
+  -author: Author
+  -category: Category
+  -available: boolean
+  +Books(id: int, name: String, author: Author, category: Category, available: boolean)
+  +getAuthor(): Author
+  +getCategory(): Category
+  +isAvailable(): boolean
+  +getInfo(): String
+  +validate(): void
 }
 
-package controller {
-    class BookController {
-        - service: BookService
-        + create(book: Books): void
-        + getAll(): void
-    }
-}
-
-Author "1" -- "0..*" Books : writes
-Category "1" -- "0..*" Books : contains
-
-AuthorRepository ..> Author
-CategoryRepository ..> Category
-BookRepository ..> Books
-
-BookService ..> BookRepository
-BookController ..> BookService
-
-Author ..|> Printable
-Category ..|> Printable
-Books ..|> Printable
+Author --|> BaseEntity
+Category --|> BaseEntity
+Books --|> BaseEntity
 
 Author ..|> Validatable
-Category ..|> Validatable
-Books ..|> Validatable
+Books  ..|> Validatable
+
+' =========================
+' Composition / Aggregation
+' =========================
+Books *-- Author : has
+Books *-- Category : has
+
+' =========================
+' Repositories
+' =========================
+class AuthorRepository {
+  +create(author: Author): void
+  +getAll(): List<Author>
+  +getById(id: int): Author
+  +update(id: int, author: Author): void
+  +delete(id: int): void
+  +existsByName(name: String): boolean
+}
+
+class CategoryRepository {
+  +create(category: Category): void
+  +getAll(): List<Category>
+  +getById(id: int): Category
+  +update(id: int, category: Category): void
+  +delete(id: int): void
+  +existsByName(name: String): boolean
+}
+
+class BookRepository {
+  +create(book: Books): void
+  +getAll(): List<Books>
+  +getById(id: int): Books
+  +delete(id: int): void
+}
+
+' =========================
+' Services
+' =========================
+class AuthorService {
+  -repo: AuthorRepository
+  +add(author: Author): void
+  +getAll(): List<Author>
+  +getById(id: int): Author
+  +update(id: int, author: Author): void
+  +delete(id: int): void
+}
+
+class CategoryService {
+  -repo: CategoryRepository
+  +add(category: Category): void
+  +getAll(): List<Category>
+  +getById(id: int): Category
+  +update(id: int, category: Category): void
+  +delete(id: int): void
+}
+
+class BookService {
+  -repo: BookRepository
+  +add(book: Books): void
+  +getAll(): List<Books>
+  +getById(id: int): Books
+  +delete(id: int): void
+}
+
+AuthorService --> AuthorRepository
+CategoryService --> CategoryRepository
+BookService --> BookRepository
+
+' =========================
+' Controllers
+' =========================
+class AuthorController {
+  -service: AuthorService
+  +create(author: Author): void
+  +getAll(): void
+  +getById(id: int): void
+  +update(id: int, author: Author): void
+  +delete(id: int): void
+}
+
+class CategoryController {
+  -service: CategoryService
+  +create(category: Category): void
+  +getAll(): void
+  +getById(id: int): void
+  +update(id: int, category: Category): void
+  +delete(id: int): void
+}
+
+class BookController {
+  -service: BookService
+  +create(book: Books): void
+  +getAll(): void
+  +getById(id: int): void
+  +delete(id: int): void
+}
+
+AuthorController --> AuthorService
+CategoryController --> CategoryService
+BookController --> BookService
 
 @enduml
